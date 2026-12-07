@@ -75,7 +75,7 @@ window.SITE_CONFIG = {
   // 포스터 파일을 assets/ 폴더에 넣고 경로를 입력하면 하단 CTA에 '포스터 다운로드' 버튼이 나타납니다.
   // 예: 'assets/recruitment-poster.pdf'
   // 비워두면('') 버튼이 표시되지 않습니다.
-  posterUrl: '',
+  posterUrl: 'assets/recruitment-poster.png',
 
   /* ---------- 7. FAQ ---------- */
   // 질문 추가: { q: '질문', a: '답변' } 을 배열에 추가

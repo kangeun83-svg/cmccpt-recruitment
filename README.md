@@ -24,7 +24,10 @@ cmccpt-recruitment/
 │   │   └── og-image.png        # SNS·카카오톡 공유 이미지 (1200×630)
 │   ├── icons/
 │   │   └── apple-touch-icon.png
-│   └── logos/                  # (공식 로고 사용 승인 시 새로 만들어 추가)
+│   ├── logos/
+│   │   └── cmc-cpt-logo.png    # 히어로 로고 (포스터에서 추출)
+│   ├── images/qr-apply.svg     # 지원서 QR 코드
+│   └── recruitment-poster.png  # 모집 포스터 (다운로드 버튼)
 ├── favicon.svg
 ├── robots.txt
 ├── .nojekyll                   # GitHub Pages의 Jekyll 처리 비활성화
@@ -165,24 +168,24 @@ faq: [
 
 ### 공식 로고
 
-현재 헤더에는 공식 로고 대신 **텍스트 워드마크**와 약물 농도 곡선 모양의 심볼을 사용합니다. 사용 승인을 받은 공식 로고가 있을 때만 교체하세요.
+히어로 왼쪽 위의 로고(`assets/logos/cmc-cpt-logo.png`)는 모집 포스터에서 잘라낸 이미지라 해상도가 낮습니다. 원본 로고 파일(PNG 또는 SVG)이 있으면 교체를 권장합니다.
 
-1. 로고 파일(SVG 권장, 또는 PNG)을 `assets/logos/` 폴더에 업로드합니다. (GitHub 업로드 화면에서 파일명을 `assets/logos/파일명`으로 지정하면 폴더가 함께 만들어집니다.) 예: `assets/logos/cmccpt-logo.svg`
-2. `index.html`의 `<a class="brand" ...>` 안에 있는 `<svg class="brand-mark">…</svg>`와 `<span class="brand-text">…</span>`을 아래처럼 바꿉니다.
-
-```html
-<img src="assets/logos/cmccpt-logo.svg" alt="가톨릭의대 임상약리팀" height="36">
-```
-
-> 헤더 배경은 맨 위에서는 네이비, 스크롤하면 흰색으로 바뀝니다. 두 배경 모두에서 잘 보이는 로고인지 확인해주세요.
+1. 원본 로고를 `assets/logos/cmc-cpt-logo.png`와 **같은 이름**으로 덮어써서 업로드합니다. 흰 배경용 로고가 맞으며, 높이 150px 이상 권장합니다.
+2. SVG처럼 다른 형식이면 `index.html`에서 `cmc-cpt-logo.png`를 검색해 파일명을 바꿔주세요.
 
 ### 모집 포스터 다운로드 버튼
 
-1. 포스터 파일을 `assets/recruitment-poster.pdf`라는 이름으로 업로드합니다. (PNG/JPG도 가능)
-2. `js/config.js`에서 `posterUrl: 'assets/recruitment-poster.pdf',`로 수정합니다.
+현재 `assets/recruitment-poster.png`가 연결되어 있습니다.
+
+1. 포스터가 바뀌면 같은 이름으로 덮어쓰거나, PDF로 올리는 경우 `assets/recruitment-poster.pdf`로 업로드합니다.
+2. 파일명이 바뀌면 `js/config.js`의 `posterUrl`을 그 경로로 수정합니다.
 3. 하단 CTA에 **모집 포스터 다운로드** 버튼이 자동으로 나타납니다. 값을 비우면(`''`) 버튼이 사라집니다.
 
 ---
+
+### 지원서 QR 코드
+
+하단 지원 영역의 QR 코드(`assets/images/qr-apply.svg`)는 현재 지원서 링크(`forms.gle/Yifk3iFgbKF9pKmP8`)를 담고 있습니다. **지원 링크를 바꾸면 QR 코드도 새로 만들어야 합니다.** 무료 QR 생성기에서 새 링크로 SVG 또는 PNG를 만든 뒤, 같은 이름으로 덮어쓰면 됩니다. PNG로 만들었다면 `index.html`의 `qr-apply.svg`도 함께 바꿔주세요.
 
 ## 8. 카카오톡 공유 이미지 설정 및 변경 방법
 
